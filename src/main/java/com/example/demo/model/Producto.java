@@ -4,21 +4,21 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import java.lang.Long;
 import lombok.Getter;
 import lombok.Setter;
 
-@Entity 
-@Getter 
-@Setter 
+@Entity
+@Getter
+@Setter
 
-public class servicio {
+public class Producto {
 
-    @Id 
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    public Long id;
 
-    private String nombre;
+    public String nombre;
 
-    private double precio;
-    
+    public double precio;
 }

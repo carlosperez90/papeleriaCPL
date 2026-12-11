@@ -15,13 +15,13 @@
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
             data-bs-target="#menuPrincipal" aria-controls="menuPrincipal"
-            aria-expanded="false" aria-label="Mostrar u ocultar el menú">
+            aria-expanded="false" aria-label="Show or hide the menu">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="menuPrincipal">
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="/tienda">Tienda</a></li>
-        <li class="nav-item"><a class="nav-link" href="#gimnasio">Encargos</a></li>
+        <li class="nav-item"><a th:href="@{/tienda}" class="nav-link">Tienda</a></li>
+        <li class="nav-item"><a class="nav-link" href="#encargos">Encargos</a></li>
         <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
         <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
       </ul>

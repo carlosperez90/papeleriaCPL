@@ -1,83 +1,92 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="/css/styles.css" th:href="@{/css/styles.css}">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <title>Tienda</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>Tienda · Papeleria</title>
+  <meta name="description" content="Papelería y material escolar o para el office: pens, pencils, markers, notebooks.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css" th:href="@{/css/styles.css}">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </head>
-<body>
-      
-    <div th:replace="~{fragments/navbar :: navbar}"></div>
 
-     <header id="tienda" class="hero">
+<body>
+
+  <!-- MENU -->
+  <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+  <!-- BANNER -->
+  <header id="papeleria" class="hero">
     <div class="container">
       <h1>Tienda</h1>
-      <p class="lead mb-4"></p>
-      <a th:href="@{/}">Volver al inicio</a>
+      <p class="lead mb-4">Paper and school or office material.</p>
+      <a th:href="@{/}" class="btn btn-primary">Volver al inicio</a>
     </div>
   </header>
 
-    <main class="container py-5">
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-        <div class="col">
-          <article class="card h-100 shadow-sm">
-            <div class="card-body">
-              <i class="bi bi-pen fs-2" aria-hidden="true"></i>
-              <h2 class="card-title h5 mt-2">Bolígrafo</h2>
-              <p class="card-text">Para escribir y tomar apuntes.</p>
-              <label class="form-label" for="unidades-boligrafo">Unidades</label>
-              <input class="form-control" id="unidades-boligrafo" name="unidades-boligrafo"
-                     type="number" min="0" step="1" value="1" required>
-            </div>
-          </article>
-        </div>
-        <div class="col">
-          <article class="card h-100 shadow-sm">
-            <div class="card-body">
-              <i class="bi bi-pencil fs-2" aria-hidden="true"></i>
-              <h2 class="card-title h5 mt-2">Lápiz</h2>
-              <p class="card-text">Para dibujar, escribir y borrar.</p>
-              <label class="form-label" for="unidades-lapiz">Unidades</label>
-              <input class="form-control" id="unidades-lapiz" name="unidades-lapiz"
-                     type="number" min="0" step="1" value="1" required>
-            </div>
-          </article>
-        </div>
-        <div class="col">
-          <article class="card h-100 shadow-sm">
-            <div class="card-body">
-              <i class="bi bi-brush fs-2" aria-hidden="true"></i>
-              <h2 class="card-title h5 mt-2">Rotulador</h2>
-              <p class="card-text">Para hacer rótulos y colorear.</p>
-              <label class="form-label" for="unidades-rotulador">Unidades</label>
-              <input class="form-control" id="unidades-rotulador" name="unidades-rotulador"
-                     type="number" min="0" step="1" value="1" required>
-            </div>
-          </article>
-        </div>
-        <div class="col">
-          <article class="card h-100 shadow-sm">
-            <div class="card-body">
-              <i class="bi bi-journal fs-2" aria-hidden="true"></i>
-              <h2 class="card-title h5 mt-2">Libreta</h2>
-              <p class="card-text">Para anotar ideas y organizar tus tareas.</p>
-              <label class="form-label" for="unidades-libreta">Unidades</label>
-              <input class="form-control" id="unidades-libreta" name="unidades-libreta"
-                     type="number" min="0" step="1" value="1" required>
-            </div>
-          </article>
-        </div>
+  <main class="container py-5">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+      <div class="col">
+        <article class="card h-100 shadow-sm">
+          <div class="card-body">
+            <i class="bi bi-pen fs-4 text-primary" aria-hidden="true"></i>
+            <h2 class="card-title h5 mt-2 mb-1">Bolígrafo</h2>
+            <p class="card-text">For writing or taking notes.</p>
+            <label class="form-label fw-semibold" for="unidades-boligrafo">Units</label>
+            <input class="form-control" form="cart" id="unidades-boligrafo" name="unidades-boligrafo"
+                   type="number" min="0" step="1" value="1" required>
+          </div>
+        </article>
       </div>
-      <div class="text-center mt-4">
+      <div class="col">
+        <article class="card h-100 shadow-sm">
+          <div class="card-body">
+            <i class="bi bi-pencil fs-4 text-primary" aria-hidden="true"></i>
+            <h2 class="card-title h5 mt-2 mb-1">Pencil</h2>
+            <p class="card-text">For drawing, writing, and erasing.</p>
+            <label class="form-label fw-semibold" for="unidades-lapiz">Units</label>
+            <input class="form-control" form="cart" id="unidades-lapiz" name="unidades-lapiz"
+                   type="number" min="0" step="1" value="1" required>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <article class="card h-100 shadow-sm">
+          <div class="card-body">
+            <i class="bi bi-brush fs-4 text-primary" aria-hidden="true"></i>
+            <h2 class="card-title h5 mt-2 mb-1">Marker</h2>
+            <p class="card-text">To make labels or color in.</p>
+            <label class="form-label fw-semibold" for="unidades-rotulador">Units</label>
+            <input class="form-control" form="cart" id="unidades-rotulador" name="unidades-rotulador"
+                   type="number" min="0" step="1" value="1" required>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <article class="card h-100 shadow-sm">
+          <div class="card-body">
+            <i class="bi bi-journal fs-4 text-primary" aria-hidden="true"></i>
+            <h2 class="card-title h5 mt-2 mb-1">Notebook</h2>
+            <p class="card-text">For jotting ideas or organizing tasks.</p>
+            <label class="form-label fw-semibold" for="unidades-libreta">Units</label>
+            <input class="form-control" form="cart" id="unidades-libreta" name="unidades-libreta"
+                   type="number" min="0" step="1" value="1" required>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <form id="cart" th:action="@{/cartao}" method="post">
         <button type="button" class="btn btn-primary">
-          <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Añadir al carrito
+          <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Add to cart
         </button>
-      </div>
-    </main>
+      </form>
+    </div>
+  </main>
 
-      <div th:replace="~{fragments/footer :: footer}"></div>
+  <!-- FOOTER -->
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
 </body>
 </html>
