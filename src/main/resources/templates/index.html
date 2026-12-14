@@ -20,8 +20,8 @@
   <header id="papeleria" class="hero">
     <div class="container" id="servicios">
       <h1>Imprime, escanea o encuaderna</h1>
-      <p class="lead mb-4">Neighborhood papelería with printing, binding, and errands.</p>
-      <a th:href="@{/tienda}" class="btn btn-primary btn-lg mt-3">Browse the store</a>
+      <p class="lead mb-4">Papelería de barrio: impresión, encuadernación y encargos.</p>
+      <a th:href="@{/tienda}" class="btn btn-primary btn-lg mt-3">Ver la tienda</a>
     </div>
   </header>
 
@@ -34,14 +34,40 @@
             <h2 class="h5 mt-3 mb-0">
               <a th:href="@{/tienda}" class="stretched-link text-decoration-none">Tienda</a>
             </h2>
+            <p class="text-body-secondary small mb-0 mt-2">Catálogo de productos y servicios.</p>
           </div>
         </article>
       </div>
       <div class="col" id="encargos">
         <article class="card h-100 border-0 shadow-sm text-center">
           <div class="card-body p-4">
-            <i class="bi bi-list-check fs-4 text-primary" aria-hidden="true"></i>
-            <h2 class="h5 mt-3"><a th:href="@{/}" class="stretched-link text-decoration-none">Encargos</a></h2>
+            <i class="bi bi-receipt fs-4 text-primary" aria-hidden="true"></i>
+            <h2 class="h5 mt-3 mb-0">
+              <a th:href="@{/encargo}" class="stretched-link text-decoration-none">Nuevo pedido</a>
+            </h2>
+            <p class="text-body-secondary small mb-0 mt-2">Encargos de gran volumen con fecha de entrega.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <article class="card h-100 border-0 shadow-sm text-center">
+          <div class="card-body p-4">
+            <i class="bi bi-box-seam fs-4 text-primary" aria-hidden="true"></i>
+            <h2 class="h5 mt-3 mb-0">
+              <a th:href="@{/producto}" class="stretched-link text-decoration-none">Productos</a>
+            </h2>
+            <p class="text-body-secondary small mb-0 mt-2">Alta de productos (tabla maestra).</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <article class="card h-100 border-0 shadow-sm text-center">
+          <div class="card-body p-4">
+            <i class="bi bi-printer fs-4 text-primary" aria-hidden="true"></i>
+            <h2 class="h5 mt-3 mb-0">
+              <a th:href="@{/servicio}" class="stretched-link text-decoration-none">Servicios</a>
+            </h2>
+            <p class="text-body-secondary small mb-0 mt-2">Alta de servicios (tabla maestra).</p>
           </div>
         </article>
       </div>

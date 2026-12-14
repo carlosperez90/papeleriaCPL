@@ -20,68 +20,71 @@
   <header id="papeleria" class="hero">
     <div class="container">
       <h1>Tienda</h1>
-      <p class="lead mb-4">Paper and school or office material.</p>
+      <p class="lead mb-4">Productos y servicios disponibles. Indica las unidades y añádelas al carrito.</p>
       <a th:href="@{/}" class="btn btn-primary">Volver al inicio</a>
     </div>
   </header>
 
   <main class="container py-5">
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-      <div class="col">
-        <article class="card h-100 shadow-sm">
-          <div class="card-body">
-            <i class="bi bi-pen fs-4 text-primary" aria-hidden="true"></i>
-            <h2 class="card-title h5 mt-2 mb-1">Bolígrafo</h2>
-            <p class="card-text">For writing or taking notes.</p>
-            <label class="form-label fw-semibold" for="unidades-boligrafo">Units</label>
-            <input class="form-control" form="cart" id="unidades-boligrafo" name="unidades-boligrafo"
-                   type="number" min="0" step="1" value="1" required>
-          </div>
-        </article>
-      </div>
-      <div class="col">
-        <article class="card h-100 shadow-sm">
-          <div class="card-body">
-            <i class="bi bi-pencil fs-4 text-primary" aria-hidden="true"></i>
-            <h2 class="card-title h5 mt-2 mb-1">Pencil</h2>
-            <p class="card-text">For drawing, writing, and erasing.</p>
-            <label class="form-label fw-semibold" for="unidades-lapiz">Units</label>
-            <input class="form-control" form="cart" id="unidades-lapiz" name="unidades-lapiz"
-                   type="number" min="0" step="1" value="1" required>
-          </div>
-        </article>
-      </div>
-      <div class="col">
-        <article class="card h-100 shadow-sm">
-          <div class="card-body">
-            <i class="bi bi-brush fs-4 text-primary" aria-hidden="true"></i>
-            <h2 class="card-title h5 mt-2 mb-1">Marker</h2>
-            <p class="card-text">To make labels or color in.</p>
-            <label class="form-label fw-semibold" for="unidades-rotulador">Units</label>
-            <input class="form-control" form="cart" id="unidades-rotulador" name="unidades-rotulador"
-                   type="number" min="0" step="1" value="1" required>
-          </div>
-        </article>
-      </div>
-      <div class="col">
-        <article class="card h-100 shadow-sm">
-          <div class="card-body">
-            <i class="bi bi-journal fs-4 text-primary" aria-hidden="true"></i>
-            <h2 class="card-title h5 mt-2 mb-1">Notebook</h2>
-            <p class="card-text">For jotting ideas or organizing tasks.</p>
-            <label class="form-label fw-semibold" for="unidades-libreta">Units</label>
-            <input class="form-control" form="cart" id="unidades-libreta" name="unidades-libreta"
-                   type="number" min="0" step="1" value="1" required>
-          </div>
-        </article>
-      </div>
+
+    <!-- SIN MAESTRAS -->
+    <div class="text-center" th:if="${#lists.isEmpty(productos) and #lists.isEmpty(servicios)}">
+      <i class="bi bi-shop fs-3 text-primary" aria-hidden="true"></i>
+      <p class="text-body-secondary my-3">Aún no hay productos ni servicios dados de alta.</p>
+      <a th:href="@{/producto}" class="btn btn-outline-primary me-2">Añadir producto</a>
+      <a th:href="@{/servicio}" class="btn btn-outline-primary">Añadir servicio</a>
     </div>
+
+    <!-- PRODUCTOS -->
+    <section th:if="${not #lists.isEmpty(productos)}">
+      <h2 class="h4 mb-3">Productos</h2>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="col" th:each="producto : ${productos}">
+          <article class="card h-100 shadow-sm">
+            <div class="card-body">
+              <i class="bi bi-box-seam fs-4 text-primary" aria-hidden="true"></i>
+              <h3 class="card-title h5 mt-2 mb-1" th:text="${producto.nombre}">Producto</h3>
+              <p class="card-text" th:text="${#numbers.formatDecimal(producto.precio, 1, 2)} + ' €'">1.00 €</p>
+              <label class="form-label fw-semibold" th:for="'cantidad-producto-' + ${producto.id}">Unidades</label>
+              <input class="form-control" th:id="'cantidad-producto-' + ${producto.id}"
+                     th:name="'cantidad-producto-' + ${producto.id}" form="cart"
+                     type="number" min="0" step="1" value="0">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section th:if="${not #lists.isEmpty(servicios)}" class="mt-5">
+      <h2 class="h4 mb-3">Servicios</h2>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="col" th:each="servicio : ${servicios}">
+          <article class="card h-100 shadow-sm">
+            <div class="card-body">
+              <i class="bi bi-printer fs-4 text-primary" aria-hidden="true"></i>
+              <h3 class="card-title h5 mt-2 mb-1" th:text="${servicio.nombre}">Servicio</h3>
+              <p class="card-text" th:text="${#numbers.formatDecimal(servicio.precio, 1, 2)} + ' €'">1.00 €</p>
+              <label class="form-label fw-semibold" th:for="'cantidad-servicio-' + ${servicio.id}">Unidades</label>
+              <input class="form-control" th:id="'cantidad-servicio-' + ${servicio.id}"
+                     th:name="'cantidad-servicio-' + ${servicio.id}" form="cart"
+                     type="number" min="0" step="1" value="0">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AÑADIR AL CARRITO -->
     <div class="text-center mt-4">
       <form id="cart" th:action="@{/cartao}" method="post">
-        <button type="button" class="btn btn-primary">
-          <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Add to cart
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Añadir al carrito
         </button>
       </form>
+      <p class="text-body-secondary small mt-3 mb-0">
+        ¿Necesitas un pedido de gran volumen? <a th:href="@{/encargo}">Crea un encargo</a> con fecha de entrega.
+      </p>
     </div>
   </main>
 

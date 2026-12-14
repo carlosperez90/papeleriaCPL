@@ -1,75 +1,121 @@
-
 package com.example.demo.controller;
 
-import java.lang.Long;
-
-import java.util.LinkedHashMap;
+import com.example.demo.model.ItemCarrito;
+import com.example.demo.model.Producto;
+import com.example.demo.model.Servicio;
+import com.example.demo.repository.ProductoRepository;
+import com.example.demo.repository.ServicioRepository;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+import java.util.ArrayList;
 import java.util.List;
-
-import com.example.demo.model.Encargo;
-import com.example.demo.repository.EncargoRepository;
-
+import java.util.Map;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
+/**
+ * Carrito de la sesión para pedidos individuales: ítems de producto o
+ * servicio añadidos desde /tienda, además del ítem especial "encargo"
+ * que añade EncargoController al crear un pedido. El carrito lleva al
+ * pago (botón sin método; el pago no está implementado).
+ */
 @Controller
 public class CarritoController {
 
-    public CarritoController(){
+    private static final String ATRIBUTO_CARRITO = "carrito";
 
+    private final ProductoRepository productoRepository;
+    private final ServicioRepository servicioRepository;
+
+    public CarritoController(ProductoRepository productoRepository, ServicioRepository servicioRepository) {
+        this.productoRepository = productoRepository;
+        this.servicioRepository = servicioRepository;
     }
 
     @GetMapping("/carrito")
-    public String renderCarrito(){
-          return "carrito";
+    public String renderCarrito(HttpSession session, Model model) {
+        model.addAttribute("items", itemsDe(session));
+        model.addAttribute("totalCarrito", totalDe(itemsDe(session)));
+        return "carrito";
     }
 
     @PostMapping("/cartao")
-    public String addToCart(EncargoRepository encargoRepository,
-            @RequestParam(name = "unidades-boligrafo") String unidadesBoligrafo,
-            @RequestParam(name = "unidades-lapiz") String unidadesLapiz,
-            @RequestParam(name = "unidades-rotulador") String unidadesRotulador,
-            @RequestParam(name = "unidades-libreta") String unidadesLibreta){
-        Encargo encargo = new Encargo();
-        encargo.setPens(units(unidadesBoligrafo));
-        encargo.setPencils(units(unidadesLapiz));
-        encargo.setMarkers(units(unidadesRotulador));
-        encargo.setNotebooks(units(unidadesLibreta));
-        encargoRepository.save(encargo);
+    public String addToCart(HttpServletRequest request, HttpSession session) {
+        List<ItemCarrito> items = itemsDe(session);
+        for (Map.Entry<String, String[]> entrada : request.getParameterMap().entrySet()) {
+            String clave = entrada.getKey();
+            String valor = entrada.getValue().length > 0 ? entrada.getValue()[0] : "";
+            long cantidad = units(valor);
+            if (cantidad <= 0L) {
+                continue;
+            }
+            if (clave.startsWith("cantidad-producto-")) {
+                Long id = idDe(clave, "cantidad-producto-");
+                if (id != null) {
+                    Producto producto = productoRepository.findById(id).orElse(null);
+                    if (producto != null) {
+                        items.add(new ItemCarrito("producto", producto.getNombre(), producto.getPrecio(), cantidad));
+                    }
+                }
+            } else if (clave.startsWith("cantidad-servicio-")) {
+                Long id = idDe(clave, "cantidad-servicio-");
+                if (id != null) {
+                    Servicio servicio = servicioRepository.findById(id).orElse(null);
+                    if (servicio != null) {
+                        items.add(new ItemCarrito("servicio", servicio.getNombre(), servicio.getPrecio(), cantidad));
+                    }
+                }
+            }
+        }
+        session.setAttribute(ATRIBUTO_CARRITO, items);
         return "redirect:/carrito";
     }
 
-    @ModelAttribute
-    public java.util.LinkedHashMap<String, java.lang.Long> items(EncargoRepository encargoRepository){
-        java.util.LinkedHashMap<String, java.lang.Long> items = new java.util.LinkedHashMap<String, java.lang.Long>();
-        java.util.List<Encargo> encargos = encargoRepository.findAll();
-        if(!encargos.isEmpty()){
-            Encargo lastEncargo = encargos.get(encargos.size() - 1);
-            items.put("Boli\u00EDgrafo", lastEncargo.getPens());
-            items.put("Lapiz", lastEncargo.getPencils());
-            items.put("Rotulador", lastEncargo.getMarkers());
-            items.put("Libreta", lastEncargo.getNotebooks());
+    /** Devuelve el carrito de la sesión, creándolo vacío si aún no existe. */
+    public static List<ItemCarrito> itemsDe(HttpSession session) {
+        Object guardado = session.getAttribute(ATRIBUTO_CARRITO);
+        if (guardado instanceof List) {
+            @SuppressWarnings("unchecked")
+            List<ItemCarrito> items = (List<ItemCarrito>) guardado;
+            return items;
         }
-        return items;
+        List<ItemCarrito> nuevo = new ArrayList<>();
+        session.setAttribute(ATRIBUTO_CARRITO, nuevo);
+        return nuevo;
     }
 
-    private java.lang.Long units(String value){
-        java.lang.Long total;
-        try{
-            total = java.lang.Long.valueOf(value.trim());
-        }catch(java.lang.NumberFormatException exception){
-            total = 0L;
-        }
-        if(total < 0L){
-            total = 0L;
-        }
-        if(total > 999L){
-            total = 999L;
+    /** Suma de los totales de todos los ítems del carrito. */
+    public static double totalDe(List<ItemCarrito> items) {
+        double total = 0.0;
+        for (ItemCarrito item : items) {
+            total += item.getTotal();
         }
         return total;
     }
 
+    private static Long idDe(String clave, String prefijo) {
+        try {
+            return java.lang.Long.valueOf(clave.substring(prefijo.length()).trim());
+        } catch (NumberFormatException exception) {
+            return null;
+        }
+    }
+
+    private long units(String value) {
+        long total;
+        try {
+            total = java.lang.Long.valueOf(value.trim());
+        } catch (NumberFormatException exception) {
+            total = 0L;
+        }
+        if (total < 0L) {
+            total = 0L;
+        }
+        if (total > 9999L) {
+            total = 9999L;
+        }
+        return total;
+    }
 }
