@@ -21,7 +21,7 @@ public class ClienteController {
     
 @GetMapping("/cliente")
 public String mostrarCrearCliente(){
-    return "Cliente";
+    return "cliente";
   }
 
   @PostMapping("/crearCliente")

@@ -7,7 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 
 import com.example.demo.model.Encargo;
-import com.example.demo.repository.EncargoRepository;
+import com.example.demo.service.EncargoService;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,8 +18,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class CarritoController {
 
-    public CarritoController(){
+    private final EncargoService encargoService;
 
+    public CarritoController(EncargoService encargoService){
+        this.encargoService = encargoService;
     }
 
     @GetMapping("/carrito")
@@ -28,7 +30,7 @@ public class CarritoController {
     }
 
     @PostMapping("/cartao")
-    public String addToCart(EncargoRepository encargoRepository,
+    public String addToCart(
             @RequestParam(name = "unidades-boligrafo") String unidadesBoligrafo,
             @RequestParam(name = "unidades-lapiz") String unidadesLapiz,
             @RequestParam(name = "unidades-rotulador") String unidadesRotulador,
@@ -38,14 +40,14 @@ public class CarritoController {
         encargo.setPencils(units(unidadesLapiz));
         encargo.setMarkers(units(unidadesRotulador));
         encargo.setNotebooks(units(unidadesLibreta));
-        encargoRepository.save(encargo);
+        encargoService.crearEncargo(encargo);
         return "redirect:/carrito";
     }
 
-    @ModelAttribute
-    public java.util.LinkedHashMap<String, java.lang.Long> items(EncargoRepository encargoRepository){
+    @ModelAttribute("items")
+    public java.util.LinkedHashMap<String, java.lang.Long> items(){
         java.util.LinkedHashMap<String, java.lang.Long> items = new java.util.LinkedHashMap<String, java.lang.Long>();
-        java.util.List<Encargo> encargos = encargoRepository.findAll();
+        java.util.List<Encargo> encargos = encargoService.listarEncargos();
         if(!encargos.isEmpty()){
             Encargo lastEncargo = encargos.get(encargos.size() - 1);
             items.put("Boli\u00EDgrafo", lastEncargo.getPens());
