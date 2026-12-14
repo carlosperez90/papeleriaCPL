@@ -20,5 +20,13 @@ public class Producto {
 
     public String nombre;
 
+    public String tipo;
+
+    public String marca;
+
+    public String proveedor;
+    
+    public double cantidad;
+    
     public double precio;
 }
