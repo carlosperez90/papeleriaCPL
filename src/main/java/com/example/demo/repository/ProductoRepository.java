@@ -7,7 +7,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 public interface ProductoRepository extends JpaRepository <Producto, Long> {
-    boolean existsByTipoAndMarca(String nombre, String tipo, String marca);
+
+    boolean existsByTipoAndMarca(String tipo, String marca);
 
     @Query("SELECT DISTINCT p.tipo FROM Producto p")
      List<String> obtenerTipos();
@@ -15,4 +16,13 @@ public interface ProductoRepository extends JpaRepository <Producto, Long> {
 
      @Query("SELECT DISTINCT p.marca FROM Producto p")
      List<String> obtenerMarcas();
+
+    @Query("SELECT DISTINCT p.marca FROM Producto p WHERE p.tipo = :tipo")
+     List<String> obtenerMarcasPorTipo(String tipo);
+
+     List<Producto> findByTipo(String tipo);
+
+     List<Producto> findByMarca(String marca);
+
+     List<Producto> findByTipoAndMarca(String tipo, String marca);
 }

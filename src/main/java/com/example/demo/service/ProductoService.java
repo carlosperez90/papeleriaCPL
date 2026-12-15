@@ -29,5 +29,23 @@ public class ProductoService {
         return  productoRepository.obtenerMarcas();
 
     }
-    
+
+    public List<String> obtenerMarcasPorTipo(String tipo) {
+        return productoRepository.obtenerMarcasPorTipo(tipo);
+    }
+
+    public List<Producto> obtenerConFiltros(String tipo, String marca) {
+        boolean tieneTipo = tipo != null && !tipo.isBlank();
+        boolean tieneMarca = marca != null && !marca.isBlank();
+
+        if (tieneTipo && tieneMarca) {
+            return productoRepository.findByTipoAndMarca(tipo, marca);
+        } else if (tieneTipo) {
+            return productoRepository.findByTipo(tipo);
+        } else if (tieneMarca) {
+            return productoRepository.findByMarca(marca);
+        } else {
+            return productoRepository.findAll();
+        }
+    }
 }
