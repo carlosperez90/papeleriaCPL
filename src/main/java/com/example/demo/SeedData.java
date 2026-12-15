@@ -31,7 +31,9 @@ public class SeedData implements CommandLineRunner {
         var archivo = new ClassPathResource(ruta);
         try (var lector = new BufferedReader(new InputStreamReader(
                 archivo.getInputStream(), StandardCharsets.UTF_8))) {
-            if (!"tipo,marca".equals(lector.readLine())) {
+            String cabecera = lector.readLine();
+            boolean conNombre = "nombre,tipo,marca".equals(cabecera);
+            if (!conNombre && !"tipo,marca".equals(cabecera)) {
                 throw new IOException("Cabecera incorrecta en " + ruta);
             }
             String linea;
@@ -40,13 +42,19 @@ public class SeedData implements CommandLineRunner {
                     continue;
                 }
                 String[] campos = linea.split(",", -1);
-                if (campos.length != 2 || campos[0].isBlank() || campos[1].isBlank()) {
+                if (campos.length != (conNombre ? 3 : 2)
+                        || java.util.Arrays.stream(campos).anyMatch(String::isBlank)) {
                     throw new IOException("Fila incorrecta en " + ruta + ": " + linea);
                 }
-                String tipo = campos[0].strip();
-                String marca = campos[1].strip();
-                if (!productos.existsByTipoAndMarca(tipo, marca)) {
+                String nombre = conNombre ? campos[0].strip() : null;
+                String tipo = campos[conNombre ? 1 : 0].strip();
+                String marca = campos[conNombre ? 2 : 1].strip();
+                boolean existe = conNombre
+                        ? productos.existsByNombreAndTipoAndMarca(nombre, tipo, marca)
+                        : productos.existsByTipoAndMarca(tipo, marca);
+                if (!existe) {
                     Producto producto = new Producto();
+                    producto.setNombre(nombre);
                     producto.setTipo(tipo);
                     producto.setMarca(marca);
                     productos.save(producto);
