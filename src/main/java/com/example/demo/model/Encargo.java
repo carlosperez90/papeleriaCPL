@@ -4,6 +4,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
 import java.lang.Long;
 import lombok.Getter;
 import lombok.Setter;
@@ -17,15 +20,13 @@ public class Encargo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Quantity of pens in this cart. */
-    private Long pens;
+   @ManyToOne
+   @JoinColumn(name = "servicio_id")
+   private Servicio servicio;
 
-    /** Quantity of pencils in this cart. */
-    private Long pencils;
+   @ManyToOne
+   @JoinColumn(name = "cliente_id")
+   private Cliente cliente;
 
-    /** Quantity of markers in this cart. */
-    private Long markers;
-
-    /** Quantity of notebooks in this cart. */
-    private Long notebooks;
+  
 }

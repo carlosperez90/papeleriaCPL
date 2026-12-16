@@ -16,4 +16,13 @@ public interface ProductoRepository extends JpaRepository <Producto, Long> {
 
      @Query("SELECT DISTINCT p.marca FROM Producto p")
      List<String> obtenerMarcas();
+
+    @Query("SELECT DISTINCT p.marca FROM Producto p WHERE p.tipo = :tipo")
+     List<String> obtenerMarcasPorTipo(String tipo);
+
+     List<Producto> findByTipo(String tipo);
+
+     List<Producto> findByMarca(String marca);
+
+     List<Producto> findByTipoAndMarca(String tipo, String marca);
 }

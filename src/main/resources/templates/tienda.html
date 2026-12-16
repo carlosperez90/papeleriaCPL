@@ -26,83 +26,56 @@
   </header>
 
   <main class="container py-5">
-    <div class="row g-3 mb-4">
-      <div class="col-sm-6">
-        <label for="tipo" class="form-label fw-semibold">Categoría</label>
-        <select id="tipo" class="form-select">
-          <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo}"></option>
-        </select>
-      </div>
-      <div class="col-sm-6">
-        <label for="marca" class="form-label fw-semibold">Marca</label>
-        <select id="marca" class="form-select">
-          <option th:each="marca : ${marcas}" th:value="${marca}" th:text="${marca}"></option>
-        </select>
-      </div>
+    <!-- FILTROS -->
+      <form method="get" th:action="@{/tienda}" class="row g-3 mb-4">
+        <div class="col-sm-5">
+          <label for="tipo" class="form-label fw-semibold">Categoría</label>
+          <select id="tipo" name="tipo" class="form-select" onchange="this.form.submit()">
+            <option value="">Todas las marcas</option>
+            <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo}" th:selected="${tipo == tipoSeleccionado}"></option>
+          </select>
+        </div>
+        <div class="col-sm-5">
+          <label for="marca" class="form-label fw-semibold">Marca</label>
+          <select id="marca" name="marca" class="form-select" onchange="this.form.submit()">
+            <option value="">Todos los tipos</option>
+            <option th:each="marca : ${marcas}" th:value="${marca}" th:text="${marca}" th:selected="${marca == marcaSeleccionada}"></option>
+          </select>
+        </div>
+        <div class="col-sm-2">
+          <a th:href="@{/tienda}" class="btn btn-outline-secondary">Limpiar</a>
+        </div>
+      </form>
+
+    <!-- ARTICULOS -->
+
+    <div th:if="${#lists.isEmpty(productos)}" class="alert alert-info text-center">
+      No se encontraron productos con los filtros seleccionados.
     </div>
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-      <div class="col">
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4"
+         th:unless="${#lists.isEmpty(productos)}">
+      <div class="col" th:each="producto : ${productos}">
         <article class="card h-100 shadow-sm">
           <div class="card-body d-flex flex-column">
-            <i class="bi bi-pen fs-4 text-primary" aria-hidden="true"></i>
-            <h2 class="card-title h5 mt-2 mb-1">BIC Cristal Original</h2>
-            <p class="card-text">Bolígrafo de punta media para uso diario.</p>
-            <label class="form-label fw-semibold" for="unidades-boligrafo">Unidades</label>
-            <input class="form-control" form="cart" id="unidades-boligrafo" name="unidades-boligrafo"
+            <i class="bi bi-box-seam fs-4 text-primary" aria-hidden="true"></i>
+            <h2 class="card-title h5 mt-2 mb-1"
+                th:text="${producto.nombre + ' ' +  producto.tipo + ' ' + producto.marca}">
+              Producto
+            </h2>
+            <p class="card-text text-body-secondary small mb-2">
+              <span th:text="${producto.tipo}">Categoría</span> ·
+              <span th:text="${producto.marca}">Marca</span>
+            </p>
+            <p class="fw-bold mb-2" th:if="${producto.precio > 0}"
+               th:text="${#numbers.formatDecimal(producto.precio, 1, 2) + ' €'}">
+              0.00 €
+            </p>
+            <label class="form-label fw-semibold" th:for="'unidades-' + ${producto.id}">Unidades</label>
+            <input class="form-control" th:id="'unidades-' + ${producto.id}" name="unidades"
                    type="number" min="0" step="1" value="1" required>
             <div class="mt-auto pt-3">
-              <button type="button" class="btn btn-primary w-100" form="cart">
-                <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Añadir al carrito
-              </button>
-            </div>
-          </div>
-        </article>
-      </div>
-      <div class="col">
-        <article class="card h-100 shadow-sm">
-          <div class="card-body d-flex flex-column">
-            <i class="bi bi-pen fs-4 text-primary" aria-hidden="true"></i>
-            <h2 class="card-title h5 mt-2 mb-1">BIC Cristal Fine</h2>
-            <p class="card-text">Bolígrafo de punta fina para letra pequeña.</p>
-            <label class="form-label fw-semibold" for="unidades-lapiz">Unidades</label>
-            <input class="form-control" form="cart" id="unidades-lapiz" name="unidades-lapiz"
-                   type="number" min="0" step="1" value="1" required>
-            <div class="mt-auto pt-3">
-              <button type="button" class="btn btn-primary w-100" form="cart">
-                <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Añadir al carrito
-              </button>
-            </div>
-          </div>
-        </article>
-      </div>
-      <div class="col">
-        <article class="card h-100 shadow-sm">
-          <div class="card-body d-flex flex-column">
-            <i class="bi bi-pen fs-4 text-primary" aria-hidden="true"></i>
-            <h2 class="card-title h5 mt-2 mb-1">BIC Cristal Bold</h2>
-            <p class="card-text">Bolígrafo de trazo grueso para títulos.</p>
-            <label class="form-label fw-semibold" for="unidades-rotulador">Unidades</label>
-            <input class="form-control" form="cart" id="unidades-rotulador" name="unidades-rotulador"
-                   type="number" min="0" step="1" value="1" required>
-            <div class="mt-auto pt-3">
-              <button type="button" class="btn btn-primary w-100" form="cart">
-                <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Añadir al carrito
-              </button>
-            </div>
-          </div>
-        </article>
-      </div>
-      <div class="col">
-        <article class="card h-100 shadow-sm">
-          <div class="card-body d-flex flex-column">
-            <i class="bi bi-pen fs-4 text-primary" aria-hidden="true"></i>
-            <h2 class="card-title h5 mt-2 mb-1">BIC 4 Colores Original</h2>
-            <p class="card-text">Bolígrafo con cuatro tintas en un solo cuerpo.</p>
-            <label class="form-label fw-semibold" for="unidades-libreta">Unidades</label>
-            <input class="form-control" form="cart" id="unidades-libreta" name="unidades-libreta"
-                   type="number" min="0" step="1" value="1" required>
-            <div class="mt-auto pt-3">
-              <button type="button" class="btn btn-primary w-100" form="cart">
+              <button type="button" class="btn btn-primary w-100">
                 <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Añadir al carrito
               </button>
             </div>
@@ -110,6 +83,77 @@
         </article>
       </div>
     </div>
+
+<!--    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">-->
+<!--      <div class="col">-->
+<!--        <article class="card h-100 shadow-sm">-->
+<!--          <div class="card-body d-flex flex-column">-->
+<!--            <i class="bi bi-pen fs-4 text-primary" aria-hidden="true"></i>-->
+<!--            <h2 class="card-title h5 mt-2 mb-1">BIC Cristal Original</h2>-->
+<!--            <p class="card-text">Bolígrafo de punta media para uso diario.</p>-->
+<!--            <label class="form-label fw-semibold" for="unidades-boligrafo">Unidades</label>-->
+<!--            <input class="form-control" form="cart" id="unidades-boligrafo" name="unidades-boligrafo"-->
+<!--                   type="number" min="0" step="1" value="1" required>-->
+<!--            <div class="mt-auto pt-3">-->
+<!--              <button type="button" class="btn btn-primary w-100" form="cart">-->
+<!--                <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Añadir al carrito-->
+<!--              </button>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </article>-->
+<!--      </div>-->
+<!--      <div class="col">-->
+<!--        <article class="card h-100 shadow-sm">-->
+<!--          <div class="card-body d-flex flex-column">-->
+<!--            <i class="bi bi-pen fs-4 text-primary" aria-hidden="true"></i>-->
+<!--            <h2 class="card-title h5 mt-2 mb-1">BIC Cristal Fine</h2>-->
+<!--            <p class="card-text">Bolígrafo de punta fina para letra pequeña.</p>-->
+<!--            <label class="form-label fw-semibold" for="unidades-lapiz">Unidades</label>-->
+<!--            <input class="form-control" form="cart" id="unidades-lapiz" name="unidades-lapiz"-->
+<!--                   type="number" min="0" step="1" value="1" required>-->
+<!--            <div class="mt-auto pt-3">-->
+<!--              <button type="button" class="btn btn-primary w-100" form="cart">-->
+<!--                <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Añadir al carrito-->
+<!--              </button>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </article>-->
+<!--      </div>-->
+<!--      <div class="col">-->
+<!--        <article class="card h-100 shadow-sm">-->
+<!--          <div class="card-body d-flex flex-column">-->
+<!--            <i class="bi bi-pen fs-4 text-primary" aria-hidden="true"></i>-->
+<!--            <h2 class="card-title h5 mt-2 mb-1">BIC Cristal Bold</h2>-->
+<!--            <p class="card-text">Bolígrafo de trazo grueso para títulos.</p>-->
+<!--            <label class="form-label fw-semibold" for="unidades-rotulador">Unidades</label>-->
+<!--            <input class="form-control" form="cart" id="unidades-rotulador" name="unidades-rotulador"-->
+<!--                   type="number" min="0" step="1" value="1" required>-->
+<!--            <div class="mt-auto pt-3">-->
+<!--              <button type="button" class="btn btn-primary w-100" form="cart">-->
+<!--                <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Añadir al carrito-->
+<!--              </button>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </article>-->
+<!--      </div>-->
+<!--      <div class="col">-->
+<!--        <article class="card h-100 shadow-sm">-->
+<!--          <div class="card-body d-flex flex-column">-->
+<!--            <i class="bi bi-pen fs-4 text-primary" aria-hidden="true"></i>-->
+<!--            <h2 class="card-title h5 mt-2 mb-1">BIC 4 Colores Original</h2>-->
+<!--            <p class="card-text">Bolígrafo con cuatro tintas en un solo cuerpo.</p>-->
+<!--            <label class="form-label fw-semibold" for="unidades-libreta">Unidades</label>-->
+<!--            <input class="form-control" form="cart" id="unidades-libreta" name="unidades-libreta"-->
+<!--                   type="number" min="0" step="1" value="1" required>-->
+<!--            <div class="mt-auto pt-3">-->
+<!--              <button type="button" class="btn btn-primary w-100" form="cart">-->
+<!--                <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Añadir al carrito-->
+<!--              </button>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </article>-->
+<!--      </div>-->
+<!--    </div>-->
     <form id="cart" th:action="@{/cartao}" method="post"></form>
   </main>
 

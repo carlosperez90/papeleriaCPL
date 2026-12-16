@@ -19,34 +19,14 @@
   <!-- BANNER -->
   <header id="papeleria" class="hero">
     <div class="container">
-      <h1>Crea un producto</h1>
+      <h1>Encargos</h1>
       
       <a th:href="@{/}" class="btn btn-primary">Volver al inicio</a>
     </div>
   </header>
 
   <main class="container py-5">
-    <div class="row justify-content-center">
-      <div class="col-lg-8">
-        <form class="card border-0 shadow-sm p-4" method="post" th:action="@{/encargo}">
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label for="nombre" class="form-label">Cliente</label>
-              <input class="form-control" type="text" id="nombre" name="nombre" autocomplete="name" required>
-            </div>
-            <div class="col-md-6">
-               <label for="servicio" class="form-label">Servicio</label>
-              <input class="form-control" type="text" id="nombre" name="servicio" autocomplete="name" required>
-            </div>
-            <div class="col-12 text-end mt-4">
-              <button type="submit" class="btn btn-success">
-                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Crear encargo
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
+    
     <div class="table-responsive mt-4">
       <table class="table table-striped table-hover align-middle caption-top">
         <caption>Encargos</caption>

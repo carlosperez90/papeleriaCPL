@@ -1,7 +1,9 @@
 package com.example.demo;
 
 import com.example.demo.model.Producto;
+import com.example.demo.model.Servicio;
 import com.example.demo.repository.ProductoRepository;
+import com.example.demo.repository.ServicioRepository;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -15,9 +17,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class SeedData implements CommandLineRunner {
 
     private final ProductoRepository productos;
+    private final ServicioRepository servicios;
 
-    public SeedData(ProductoRepository productos) {
+    public SeedData(ProductoRepository productos, ServicioRepository servicios) {
         this.productos = productos;
+        this.servicios = servicios;
     }
 
     @Override
@@ -25,6 +29,35 @@ public class SeedData implements CommandLineRunner {
     public void run(String... args) throws IOException {
         cargar("csv/escritura.csv");
         cargar("csv/papel.csv");
+        cargarServicios("csv/servicios.csv");
+    }
+
+    private void cargarServicios(String ruta) throws IOException {
+        var archivo = new ClassPathResource(ruta);
+        try (var lector = new BufferedReader(new InputStreamReader(
+                archivo.getInputStream(), StandardCharsets.UTF_8))) {
+            if (!"nombre,precio".equals(lector.readLine())) {
+                throw new IOException("Cabecera incorrecta en " + ruta);
+            }
+            String linea;
+            while ((linea = lector.readLine()) != null) {
+                if (linea.isBlank()) {
+                    continue;
+                }
+                String[] campos = linea.split(",", -1);
+                if (campos.length != 2 || campos[0].isBlank()
+                        || !campos[1].strip().matches("[0-9]+([.][0-9]{1,2})?")) {
+                    throw new IOException("Fila incorrecta en " + ruta + ": " + linea);
+                }
+                String nombre = campos[0].strip();
+                if (servicios.findByNombre(nombre).isEmpty()) {
+                    Servicio servicio = new Servicio();
+                    servicio.setNombre(nombre);
+                    servicio.setPrecio(Double.parseDouble(campos[1].strip()));
+                    servicios.save(servicio);
+                }
+            }
+        }
     }
 
     private void cargar(String ruta) throws IOException {
