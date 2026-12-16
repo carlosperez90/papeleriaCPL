@@ -1,14 +1,11 @@
 package com.example.demo.controller;
 
-import com.example.demo.model.Encargo;
+
 import com.example.demo.repository.ClienteRepository;
 import com.example.demo.repository.ProductoRepository;
 import com.example.demo.repository.ServicioRepository;
 import com.example.demo.service.EncargoService;
 
-import com.example.demo.repository.ClienteRepository;
-import com.example.demo.repository.ProductoRepository;
-import com.example.demo.repository.ServicioRepository;
 
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -31,12 +28,16 @@ public class EncargoController {
         @Autowired
         private ServicioRepository servicioRepository;
 
+        @Autowired
+        private EncargoService encargoService;
+
     public EncargoController(){
 
     }
     
   @GetMapping("/encargo")
-  public String mostrarEncargos(Model model){    
+  public String mostrarEncargos(Model model){ 
+    model.addAttribute("encargos", encargoService.listarEncargos());   
     return "encargo";
   }
 
@@ -47,6 +48,11 @@ public class EncargoController {
     model.addAttribute("productos", productoRepository.findAll());
     model.addAttribute("servicios", servicioRepository.findAll());
     return "crearEncargo";
+   }
+
+   @PostMapping("/")
+   public String crearEncargo(){
+    return "redirect:/encargo";
    }
 
 }

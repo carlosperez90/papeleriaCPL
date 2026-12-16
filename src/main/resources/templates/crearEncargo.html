@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
-  <title>Tienda · Papeleria</title>
-  <meta name="description" content="Papelería y material escolar o para el office: pens, pencils, markers, notebooks.">
+  <title>Crear encargo · Papelería</title>
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="/css/styles.css" th:href="@{/css/styles.css}">
@@ -29,7 +29,7 @@
     <form class="card shadow-sm p-4 col-lg-8 mx-auto" method="post" th:action="@{/crearEncargo}">
       <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></div>
       <div class="row g-3">
-        <div class="col-md-6">
+        <div class="col-12">
           <label for="clienteId" class="form-label">Cliente</label>
           <select class="form-select" id="clienteId" name="clienteId" required>
             <option value="">Selecciona un cliente</option>
@@ -37,36 +37,56 @@
                     th:text="${cliente.nombre}"></option>
           </select>
         </div>
-        <div class="col-md-6">
-          <label for="servicioId" class="form-label">Servicio</label>
-          <select class="form-select" id="servicioId" name="servicioId" required>
-            <option value="">Selecciona un servicio</option>
-            <option th:each="servicio : ${servicios}" th:value="${servicio.id}"
-                    th:text="${servicio.nombre}"></option>
-          </select>
-        </div>
-        <div class="col-md-8">
-          <label for="productoIds" class="form-label">Producto</label>
-          <select class="form-select" id="productoIds" name="productoIds" required>
-            <option value="">Selecciona un producto</option>
-            <option th:each="producto : ${productos}" th:value="${producto.id}"
-                    th:text="|${producto.tipo} ${producto.marca} ${producto.nombre ?: ''}|"></option>
-          </select>
-        </div>
-        <div class="col-md-4">
-          <label for="cantidad" class="form-label">Cantidad</label>
-          <select class="form-select" id="cantidad" name="cantidad" required>
-            <option th:each="n : ${#numbers.sequence(1, 100)}" th:value="${n}" th:text="${n}"></option>
-          </select>
+        <div class="col-12">
+          <h2 class="h5">Contenido del encargo</h2>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-primary" data-tipo="producto">
+              + Añadir producto
+            </button>
+            <button type="button" class="btn btn-outline-primary" data-tipo="servicio">
+              + Añadir servicio
+            </button>
+          </div>
+          <p id="aviso" class="text-body-secondary mt-3 mb-0">Añade al menos un producto o servicio.</p>
+          <div id="lineas"></div>
         </div>
         <div class="col-12 text-end">
-          
-          <button type="submit" class="btn btn-success">Crear encargo</button>
+          <button id="crear" type="submit" class="btn btn-success" disabled>Crear encargo</button>
         </div>
       </div>
     </form>
+
+    <template id="producto">
+      <label class="col-md-7 form-label mb-0">Producto
+        <select class="form-select mt-1" name="productoIds" required>
+          <option value="">Selecciona un producto</option>
+          <option th:each="producto : ${productos}" th:value="${producto.id}"
+                  th:text="|${producto.tipo} ${producto.marca} ${producto.nombre ?: ''}|"></option>
+        </select>
+      </label>
+    </template>
+    <template id="servicio">
+      <label class="col-md-7 form-label mb-0">Servicio
+        <select class="form-select mt-1" name="servicioIds" required>
+          <option value="">Selecciona un servicio</option>
+          <option th:each="servicio : ${servicios}" th:value="${servicio.id}"
+                  th:text="${servicio.nombre}"></option>
+        </select>
+      </label>
+    </template>
+    <template id="linea">
+      <div class="row g-2 align-items-end border-top mt-3 pt-2">
+        <label class="col-6 col-md-3 form-label mb-0">Cantidad
+          <input class="form-control mt-1" type="number" min="1" max="100" step="1" value="1" required>
+        </label>
+        <div class="col-6 col-md-2">
+          <button type="button" class="btn btn-outline-danger w-100">Quitar</button>
+        </div>
+      </div>
+    </template>
   </main>
 
+  <script src="/js/crearEncargo.js" th:src="@{/js/crearEncargo.js}"></script>
   <!-- FOOTER -->
   <div th:replace="~{fragments/footer :: footer}"></div>
 

@@ -26,30 +26,28 @@
   </header>
 
   <main class="container py-5">
+
+    <div th:each="encargo : ${encargos}">
+
+    <h3 th:text="${encargo.cliente.nombre}"></h3>
+
+    <ul>
+        <li th:each="detalle : ${encargo.detalles}">
+
+            <span th:if="${detalle.producto != null}"
+                  th:text="${detalle.producto.tipo}"></span>
+
+            <span th:if="${detalle.servicio != null}"
+                  th:text="${detalle.servicio.nombre}"></span>
+
+            <span th:text="${detalle.cantidad}"></span>
+
+        </li>
+    </ul>
+
+</div>
     
-    <div class="table-responsive mt-4">
-      <table class="table table-striped table-hover align-middle caption-top">
-        <caption>Encargos</caption>
-        <thead>
-          <tr>
-            <th scope="col">ID</th>
-            <th scope="col">Bolígrafos</th>
-            <th scope="col">Lápices</th>
-            <th scope="col">Rotuladores</th>
-            <th scope="col">Libretas</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr th:each="encargo : ${encargos}">
-            <th scope="row" th:text="${encargo.id}"></th>
-            <td th:text="${encargo.pens}"></td>
-            <td th:text="${encargo.pencils}"></td>
-            <td th:text="${encargo.markers}"></td>
-            <td th:text="${encargo.notebooks}"></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    
   </main>
 
   <!-- FOOTER -->
