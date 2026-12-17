@@ -6,11 +6,12 @@ import com.example.demo.repository.ProductoRepository;
 import com.example.demo.repository.ServicioRepository;
 import com.example.demo.service.EncargoService;
 
-
+import java.util.List;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
@@ -50,8 +51,22 @@ public class EncargoController {
     return "crearEncargo";
    }
 
-   @PostMapping("/")
-   public String crearEncargo(){
+   @PostMapping("/crearEncargo")
+   public String crearEncargo( @RequestParam Long clienteId,
+    @RequestParam(required = false) List<Long> productoIds,
+    @RequestParam(required = false) List<Integer> cantidadesProducto,
+    @RequestParam(required = false) List<Long> servicioIds,
+    @RequestParam(required = false) List<Integer> cantidadesServicio){
+
+    
+     encargoService.crearEncargo(
+        clienteId,
+        productoIds,
+        cantidadesProducto,
+        servicioIds,
+        cantidadesServicio
+    );
+
     return "redirect:/encargo";
    }
 

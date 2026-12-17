@@ -27,6 +27,24 @@
 
   <main class="container py-5">
 
+    <div class="col">
+        <article class="card h-100 border-0 shadow-sm text-center">
+          <div class="card-body p-4">
+            <i class="bi bi-plus-circle fs-4 text-primary" aria-hidden="true"></i>
+            <h2 class="h5 mt-3 mb-0">
+              <a th:href ="@{/crearEncargo}" type="submit" class="btn btn-link stretched-link text-decoration-none p-0 fs-5 fw-medium">
+                Crear encargo</a>
+            </h2>
+            
+          </div>
+        </article>
+        <div class="container">
+      <h1>Encargos creados</h1>
+      
+      
+    </div>
+      </div>
+
     <div th:each="encargo : ${encargos}">
 
     <h3 th:text="${encargo.cliente.nombre}"></h3>
@@ -35,12 +53,12 @@
         <li th:each="detalle : ${encargo.detalles}">
 
             <span th:if="${detalle.producto != null}"
-                  th:text="${detalle.producto.tipo}"></span>
+                  th:text="${detalle.producto.nombre ?: detalle.producto.tipo}"></span>
 
             <span th:if="${detalle.servicio != null}"
                   th:text="${detalle.servicio.nombre}"></span>
 
-            <span th:text="${detalle.cantidad}"></span>
+            <span th:text="|× ${detalle.cantidad}|"></span>
 
         </li>
     </ul>

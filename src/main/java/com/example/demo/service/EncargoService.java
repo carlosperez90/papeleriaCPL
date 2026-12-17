@@ -6,7 +6,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.repository.EncargoRepository;
+import com.example.demo.repository.ClienteRepository;
+import com.example.demo.repository.ProductoRepository;
+import com.example.demo.model.Cliente;
 import com.example.demo.model.Encargo;
+import com.example.demo.model.Detalle_encargo;
+import com.example.demo.repository.ServicioRepository;
 
 @Service
 
@@ -15,7 +20,51 @@ public class EncargoService {
     @Autowired
     private EncargoRepository encargoRepository;
 
-    public Encargo crearEncargo(Encargo encargo){
+    @Autowired
+    private ClienteRepository clienteRepository;
+
+    @Autowired
+    private ProductoRepository productoRepository;
+
+    @Autowired
+    private ServicioRepository servicioRepository;
+
+    public Encargo crearEncargo(
+            Long clienteId,
+            List<Long> productoIds,
+            List<Integer> cantidadesProducto,
+            List<Long> servicioIds,
+            List<Integer> cantidadesServicio
+      ){
+         
+
+        Encargo encargo = new Encargo();
+
+        Cliente cliente = clienteRepository.findById(clienteId)
+                .orElseThrow(() -> new RuntimeException("Cliente no encontrado"));
+        encargo.setCliente(cliente);
+
+        if (productoIds != null) {//se comprueba si se seleccionó producto
+            for (int i = 0; i < productoIds.size(); i++) {
+                Detalle_encargo detalle = new Detalle_encargo();
+                detalle.setEncargo(encargo);
+                detalle.setProducto(productoRepository.findById(productoIds.get(i))
+                        .orElseThrow(() -> new RuntimeException("Producto no encontrado")));
+                detalle.setCantidad(cantidadesProducto.get(i));
+                encargo.getDetalles().add(detalle);
+            }
+        }
+
+        if (servicioIds != null) {
+            for (int i = 0; i < servicioIds.size(); i++) {
+                Detalle_encargo detalle = new Detalle_encargo();
+                detalle.setEncargo(encargo);
+                detalle.setServicio(servicioRepository.findById(servicioIds.get(i))
+                        .orElseThrow(() -> new RuntimeException("Servicio no encontrado")));
+                detalle.setCantidad(cantidadesServicio.get(i));
+                encargo.getDetalles().add(detalle);
+            }
+        }
 
         return encargoRepository.save(encargo);
 
