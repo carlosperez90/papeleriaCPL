@@ -45,25 +45,25 @@
     </div>
       </div>
 
-    <div th:each="encargo : ${encargos}">
-
-    <h3 th:text="${encargo.cliente.nombre}"></h3>
-
-    <ul>
-        <li th:each="detalle : ${encargo.detalles}">
-
-            <span th:if="${detalle.producto != null}"
-                  th:text="${detalle.producto.nombre ?: detalle.producto.tipo}"></span>
-
-            <span th:if="${detalle.servicio != null}"
-                  th:text="${detalle.servicio.nombre}"></span>
-
-            <span th:text="|× ${detalle.cantidad}|"></span>
-
-        </li>
-    </ul>
-
-</div>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-1">
+      <div class="col" th:each="encargo : ${encargos}">
+        <article class="card h-100 shadow-sm">
+          <div class="card-body p-4">
+            <h3 class="h5">Cliente: <span th:text="${encargo.cliente.nombre}"></span></h3>
+            <p><strong>Teléfono:</strong> <span th:text="${encargo.cliente.telefono}"></span></p>
+            <ul class="mb-0 ps-3">
+              <li th:each="detalle : ${encargo.detalles}">
+                <span th:if="${detalle.producto != null}"
+                      th:text="${detalle.producto.nombre ?: detalle.producto.tipo}"></span>
+                <span th:if="${detalle.servicio != null}"
+                      th:text="${detalle.servicio.nombre}"></span>
+                <span th:text="|× ${detalle.cantidad}|"></span>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
     
     
   </main>
