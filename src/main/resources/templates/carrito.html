@@ -25,19 +25,55 @@
   </header>
 
   <main class="container py-5">
-    <div class="row row-cols-1 row-cols-sm-2 g-3">
-      <div class="col" th:each="item : ${items}">
-        <article class="card text-center shadow-sm">
-          <div class="card-body">
-            <h2 class="card-title h6">[[${item.key}]]</h2>
-            <p class="card-text">[[${item.value}]] units</p>
-          </div>
-        </article>
-      </div>
-    </div>
-    <div class="text-center" th:if="${items.isEmpty()}">
+    <div class="text-center" th:if="${#lists.isEmpty(items)}">
       <i class="bi bi-cart fs-5 text-primary" aria-hidden="true"></i>
       <p class="text-body-secondary">El shopping cart is empty.</p>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(items)}">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Producto</th>
+            <th scope="col">Precio</th>
+            <th scope="col">Cantidad</th>
+            <th scope="col" class="text-end">Subtotal</th>
+            <th scope="col"><span class="visually-hidden">Acciones</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="item : ${items}">
+            <td th:text="${item.nombre}">Producto</td>
+            <td th:text="${#numbers.formatDecimal(item.precio, 1, 2) + ' €'}">0.00 €</td>
+            <td th:text="${item.cantidad}">1</td>
+            <td class="text-end fw-bold"
+                th:text="${#numbers.formatDecimal(item.subtotal, 1, 2) + ' €'}">0.00 €</td>
+            <td class="text-end">
+              <form method="post" th:action="@{/carrito/lineas/{lineaId}(lineaId=${item.id})}" class="m-0">
+                <button type="submit" class="btn btn-sm btn-outline-danger"
+                        aria-label="Eliminar línea" title="Eliminar línea">&times;</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colspan="4">Total</th>
+            <th class="text-end" th:text="${#numbers.formatDecimal(total, 1, 2) + ' €'}">0.00 €</th>
+          </tr>
+        </tfoot>
+      </table>
+      <div class="d-flex justify-content-between gap-2">
+        <div class="d-flex gap-2">
+          <form method="post" th:action="@{/carrito/descartar}">
+            <button type="submit" class="btn btn-outline-danger">Descartar carrito</button>
+          </form>
+          <form method="post" th:action="@{/carrito/abandonar}">
+            <button type="submit" class="btn btn-outline-warning">Abandonar carrito</button>
+          </form>
+        </div>
+        <button type="button" class="btn btn-success" disabled>Pagar</button>
+      </div>
     </div>
   </main>
 
