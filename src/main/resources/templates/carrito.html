@@ -35,7 +35,7 @@
         </article>
       </div>
     </div>
-    <div class="text-center" th:if="${items.size} == 0">
+    <div class="text-center" th:if="${items.isEmpty()}">
       <i class="bi bi-cart fs-5 text-primary" aria-hidden="true"></i>
       <p class="text-body-secondary">El shopping cart is empty.</p>
     </div>

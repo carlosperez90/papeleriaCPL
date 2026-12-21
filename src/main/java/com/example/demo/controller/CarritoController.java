@@ -37,7 +37,7 @@ public class CarritoController {
         return "carrito";
     }
 
-    @PostMapping("/cartao")
+    @PostMapping("/carrito/agregar")
     public String addToCart(@RequestParam Long productoId, @RequestParam int unidades,
                             @ModelAttribute(value = "carrito", binding = false) LinkedHashMap<Long, Linea> carrito) {
         if (unidades < 1 || unidades > 999) {

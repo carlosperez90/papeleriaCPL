@@ -57,7 +57,7 @@
          th:unless="${#lists.isEmpty(productos)}">
       <div class="col" th:each="producto : ${productos}">
         <article class="card h-100 shadow-sm">
-          <form class="card-body d-flex flex-column" method="post" th:action="@{/cartao}">
+          <form class="card-body d-flex flex-column" method="post" th:action="@{/carrito/agregar}">
             <input type="hidden" name="productoId" th:value="${producto.id}">
             <i class="bi bi-box-seam fs-4 text-primary" aria-hidden="true"></i>
             <h2 class="card-title h5 mt-2 mb-1"
