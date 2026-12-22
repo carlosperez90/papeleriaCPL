@@ -2,8 +2,7 @@ package com.example.demo.controller;
 
 import com.example.demo.model.Producto;
 import com.example.demo.service.ProductoService;
-
-
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,9 +24,25 @@ public class ProductoController {
     }
 
     @GetMapping("/producto")
-    public String mostrarCrearProducto(){
+    public String crearProducto(Model model){
+
+        model.addAttribute("producto", new Producto());
+        model.addAttribute("nombres", productoService.obtenerNombres());
+        model.addAttribute("tipos", productoService.obtenerTipos());
+
         return "producto";
     }
+
+    @GetMapping("/editarProducto")
+    public String editarProducto(Model model){
+
+        model.addAttribute("producto", productoService.getById(20L));
+        model.addAttribute("nombres", productoService.obtenerNombres());
+        model.addAttribute("tipos", productoService.obtenerTipos());
+
+        return "producto";
+    }
+
 
    
     @PostMapping("/crearProducto")

@@ -19,6 +19,15 @@ public class ProductoService {
         return productoRepository.save(producto);
 
     }
+    public Producto getById(Long id){
+        return productoRepository.findById(id).orElse(null);
+    }
+
+    public List<String> obtenerNombres(){
+        return  productoRepository.obtenerNombres();
+
+    }
+
 
     public List<String> obtenerTipos(){
         return  productoRepository.obtenerTipos();
