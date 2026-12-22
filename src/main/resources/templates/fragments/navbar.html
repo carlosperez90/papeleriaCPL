@@ -21,9 +21,16 @@
     <div class="collapse navbar-collapse" id="menuPrincipal">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a th:href="@{/tienda}" class="nav-link">Tienda</a></li>
-        <li class="nav-item"><a class="nav-link" href="#encargos">Encargos</a></li>
-        <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
-        <li class="nav-item"><a th:href="@{/carrito}" class="nav-link">Carrito</a></li>
+        <li class="nav-item"><a th:href="@{/crearEncargoCliente}"  class="nav-link">Encargos</a></li>
+        <li class="nav-item"><a th:href="@{/}" class="nav-link">Servicios</a></li>
+        <li class="nav-item">
+            <a th:href="@{/carrito}" class="nav-link">
+                <i class="bi bi-cart3 fs-4"></i>
+                <span class="badge rounded-pill bg-danger"
+                      th:text="${@carritoService.obtenerTotalUnidades()}">
+                </span>
+            </a>
+        </li>
         <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
 
         <a th:href="@{/areaEmpleado}" type="submit" class="btn btn-success">

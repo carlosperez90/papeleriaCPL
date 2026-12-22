@@ -42,7 +42,7 @@ public class CarritoController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
         carritoService.agregar(productoId, unidades);
-        return "redirect:/carrito";
+        return "redirect:/tienda";
     }
 
     @PostMapping("/carrito/lineas/{lineaId}")

@@ -27,7 +27,7 @@ public class CarritoService {
     @Autowired
     private ProductoRepository productoRepository;
 
-    public Optional<Carrito> obtenerActivo() {
+    public Optional<Carrito> obtenerActivo() {//
         return carritoRepository.findFirstByEstado(EstadoCarrito.ACTIVO);
     }
 
@@ -44,7 +44,7 @@ public class CarritoService {
 
         LineaCarrito linea = lineaCarritoRepository.findByCarritoAndProducto(carrito, producto)
                 .orElseGet(() -> {
-                    LineaCarrito nueva = new LineaCarrito(carrito, producto, (long) unidades);
+                    LineaCarrito nueva = new LineaCarrito(carrito, producto, 0L);
                     carrito.getLineas().add(nueva);
                     return nueva;
                 });
@@ -82,4 +82,20 @@ public class CarritoService {
             carritoRepository.save(carrito);
         });
     }
+
+   
+    public long obtenerTotalUnidades() {
+
+            Optional<Carrito> carritoActivo = obtenerActivo();
+            long total = 0;
+            if (carritoActivo.isPresent()) {
+                Carrito carrito = carritoActivo.get();
+
+                for (LineaCarrito linea : carrito.getLineas()) {
+                    total = total + linea.getCantidad();
+        }
+    }
+
+    return total;
+}
 }

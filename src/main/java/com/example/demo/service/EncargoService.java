@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.demo.repository.EncargoRepository;
 import com.example.demo.repository.ClienteRepository;
@@ -28,6 +29,26 @@ public class EncargoService {
 
     @Autowired
     private ServicioRepository servicioRepository;
+
+    @Autowired
+    private ClienteService clienteService;
+
+    @Transactional
+    public Encargo crearEncargoConCliente(
+            String nombre, double telefono,
+            List<Long> productoIds, List<Integer> cantidadesProducto,
+            List<Long> servicioIds, List<Integer> cantidadesServicio) {
+        if ((productoIds == null || productoIds.isEmpty())
+                && (servicioIds == null || servicioIds.isEmpty())) {
+            throw new IllegalArgumentException("Añade al menos un producto o servicio");
+        }
+        Cliente cliente = new Cliente();
+        cliente.setNombre(nombre);
+        cliente.setTelefono(telefono);
+        Cliente guardado = clienteService.crearCliente(cliente);
+        return crearEncargo(guardado.getId(), productoIds, cantidadesProducto,
+                servicioIds, cantidadesServicio);
+    }
 
     public Encargo crearEncargo(
             Long clienteId,

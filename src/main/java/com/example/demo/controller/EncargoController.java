@@ -15,6 +15,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
+import com.example.demo.service.ClienteService;
+import com.example.demo.model.Cliente;
+import com.example.demo.model.Encargo;
+
 @Controller
 
 public class EncargoController {
@@ -31,6 +35,9 @@ public class EncargoController {
 
         @Autowired
         private EncargoService encargoService;
+
+        @Autowired
+        private ClienteService clienteService;
 
     public EncargoController(){
 
@@ -51,6 +58,14 @@ public class EncargoController {
     return "crearEncargo";
    }
 
+   @GetMapping("/crearEncargoCliente")
+   public String mostrarCrearEncargoCliente(Model model){
+
+    model.addAttribute("productos", productoRepository.findAll());
+    model.addAttribute("servicios", servicioRepository.findAll());
+    return "crearEncargoCliente";
+   }
+
    @PostMapping("/crearEncargo")
    public String crearEncargo( @RequestParam Long clienteId,
     @RequestParam(required = false) List<Long> productoIds,
@@ -69,5 +84,28 @@ public class EncargoController {
 
     return "redirect:/encargo";
    }
+
+   
+public Encargo crearEncargoConCliente(
+        String nombre, double telefono,
+        List<Long> productoIds,
+        List<Integer> cantidadesProducto,
+        List<Long> servicioIds,
+        List<Integer> cantidadesServicio) {
+
+    Cliente cliente = new Cliente();
+    cliente.setNombre(nombre);
+    cliente.setTelefono(telefono);
+
+    Cliente guardado = clienteService.crearCliente(cliente);
+
+    return encargoService.crearEncargo(
+    guardado.getId(),
+    productoIds,
+    cantidadesProducto,
+    servicioIds,
+    cantidadesServicio
+);
+}
 
 }
