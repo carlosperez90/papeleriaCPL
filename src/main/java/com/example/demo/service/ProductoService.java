@@ -39,6 +39,15 @@ public class ProductoService {
 
     }
 
+    public List<Double> obtenerCantidades(){
+        return  productoRepository.obtenerCantidades();
+
+    }
+
+    public List<Double> obtenerPrecios(){
+    return productoRepository.obtenerPrecios();
+    }
+
     public List<String> obtenerMarcasPorTipo(String tipo) {
         return productoRepository.obtenerMarcasPorTipo(tipo);
     }

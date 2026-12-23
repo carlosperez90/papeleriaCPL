@@ -55,12 +55,19 @@
             </div>
             <div class="col-md-4">
               <label for="cantidad" class="form-label">Cantidad</label>
-              <input class="form-control" type="number" id="cantidad" name="cantidad"
-                     min="0" step="1" value="1" required>
+              <select class="form-select" th:field="*{cantidad}" required>
+                  <option th:each="cantidad : ${cantidades}"
+                          th:value="${cantidad}"
+                          th:text="${cantidad}"></option>
+              </select>
             </div>
             <div class="col-md-4">
-              <label th:for="*{precio}" class="form-label">Precio unitario (€)</label>
-              <input class="form-control" type="number" th:field="*{precio}" min="0" step="0.01" required>
+             <label for="precio" class="form-label">Precio unitario (€)</label>
+                <select class="form-select" th:field="*{precio}" required>
+                    <option th:each="precio : ${precios}"
+                            th:value="${precio}"
+                            th:text="${precio}"></option>
+                </select>
             </div>
             <div class="col-md-4">
               <label for="proveedor" class="form-label">Proveedor</label>

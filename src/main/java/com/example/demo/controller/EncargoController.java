@@ -9,15 +9,11 @@ import com.example.demo.service.EncargoService;
 import java.util.List;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
-import com.example.demo.service.ClienteService;
-import com.example.demo.model.Cliente;
-import com.example.demo.model.Encargo;
 
 @Controller
 
@@ -36,8 +32,6 @@ public class EncargoController {
         @Autowired
         private EncargoService encargoService;
 
-        @Autowired
-        private ClienteService clienteService;
 
     public EncargoController(){
 
@@ -86,26 +80,18 @@ public class EncargoController {
    }
 
    
-public Encargo crearEncargoConCliente(
-        String nombre, double telefono,
-        List<Long> productoIds,
-        List<Integer> cantidadesProducto,
-        List<Long> servicioIds,
-        List<Integer> cantidadesServicio) {
+   @PostMapping("/crearEncargoCliente")
+   public String crearEncargoConCliente(
+        @RequestParam String nombre,
+        @RequestParam double telefono,
+        @RequestParam(required = false) List<Long> productoIds,
+        @RequestParam(required = false) List<Integer> cantidadesProducto,
+        @RequestParam(required = false) List<Long> servicioIds,
+        @RequestParam(required = false) List<Integer> cantidadesServicio) {
 
-    Cliente cliente = new Cliente();
-    cliente.setNombre(nombre);
-    cliente.setTelefono(telefono);
-
-    Cliente guardado = clienteService.crearCliente(cliente);
-
-    return encargoService.crearEncargo(
-    guardado.getId(),
-    productoIds,
-    cantidadesProducto,
-    servicioIds,
-    cantidadesServicio
-);
-}
+    encargoService.crearEncargoConCliente(nombre, telefono,
+        productoIds, cantidadesProducto, servicioIds, cantidadesServicio);
+    return "redirect:/";
+   }
 
 }

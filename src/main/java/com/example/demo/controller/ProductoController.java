@@ -29,6 +29,8 @@ public class ProductoController {
         model.addAttribute("producto", new Producto());
         model.addAttribute("nombres", productoService.obtenerNombres());
         model.addAttribute("tipos", productoService.obtenerTipos());
+        model.addAttribute("cantidades", productoService.obtenerCantidades());
+        model.addAttribute("precios", productoService.obtenerPrecios());
 
         return "producto";
     }
